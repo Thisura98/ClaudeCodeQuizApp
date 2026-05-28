@@ -1,0 +1,82 @@
+# Xcode
+*.pbxproj
+*.pbxuser
+*.perspectivev3
+*.xcworkspace/xcuserdata/
+*.xcworkspace/IDEWorkspaceChecks.plist
+xcuserdata/
+*.xcuserstate
+DerivedData/
+.DS_Store
+*.swiftpm/xcode/package.xcworkspace/xcuserdata/
+
+# Build
+build/
+.build/
+*.o
+*.a
+*.so
+*.dylib
+
+# CocoaPods
+Pods/
+Podfile.lock
+*.xcworkspace/
+
+# SPM
+.swiftpm/
+
+# Carthage
+Carthage/Build/
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Environment
+.env
+.env.local
+*.pem
+*.key
+*.crt
+
+# Testing
+*.xctest
+coverage.txt
+.coverage
+htmlcov/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Dependencies
+node_modules/
+.ruby-version
+.ruby-gemset
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+.venv/
+venv/

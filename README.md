@@ -1,3 +1,5 @@
+# Branch Abandoned: I had things to learn about how CC works
+
 # CCQuiz
 
 A SwiftUI-based iOS quiz application designed to test knowledge about Claude Code features, commands, and concepts. CCQuiz provides an engaging, interactive way to learn about the Claude Code development environment.

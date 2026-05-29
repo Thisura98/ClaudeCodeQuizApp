@@ -56,7 +56,8 @@ struct QuizView: View {
                             timeRemaining: viewModel.timeRemaining,
                             totalTime: viewModel.session.timePerQuestion
                         )
-                        .frame(minHeight: 100, maxHeight: 300)
+                        .frame(maxHeight: 300)
+                        .aspectRatio(1, contentMode: .fit)
 //                        .frame(minWidth: 100, maxWidth: 300)
                     }
 

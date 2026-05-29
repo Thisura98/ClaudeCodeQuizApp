@@ -57,8 +57,6 @@ struct QuizView: View {
                             totalTime: viewModel.session.timePerQuestion
                         )
                         .frame(maxHeight: 300)
-                        .aspectRatio(1, contentMode: .fit)
-//                        .frame(minWidth: 100, maxWidth: 300)
                     }
 
                     QuestionCardView(
@@ -70,7 +68,6 @@ struct QuizView: View {
                         }
                     )
                     .layoutPriority(1)
-                    .frame(maxHeight: .infinity)
 
                     Spacer()
 

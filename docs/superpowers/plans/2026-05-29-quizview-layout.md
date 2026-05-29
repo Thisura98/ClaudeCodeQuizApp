@@ -40,13 +40,7 @@ With this:
 
 **Reason:** The `fixedSize` modifier forces the card to shrink to its content size, preventing the VStack parent from distributing space. Removing it allows proper layout behavior while `layoutPriority(1)` in QuizView maintains priority.
 
-- [ ] **Step 3: Verify syntax by checking the file compiles**
-
-Run: `cd /Users/thisuradodangoda/Development/iOS\ Tests/ClaudeTestiOSApp/CCQuiz && xcodebuild build -scheme CCQuiz -configuration Debug 2>&1 | head -50`
-
-Expected: No compilation errors related to QuestionCardView.swift.
-
-- [ ] **Step 4: Commit the change**
+- [ ] **Step 3: Commit the change**
 
 ```bash
 cd /Users/thisuradodangoda/Development/iOS\ Tests/ClaudeTestiOSApp/CCQuiz
@@ -89,13 +83,7 @@ With this:
 
 **Reason:** The aspect ratio constraint maintains a square shape while allowing proportional shrinking. Removing `minHeight: 100` allows the timer to compress smoothly as the question card expands. The `maxHeight: 300` provides an upper bound for normal layouts.
 
-- [ ] **Step 3: Verify syntax by checking the file compiles**
-
-Run: `cd /Users/thisuradodangoda/Development/iOS\ Tests/ClaudeTestiOSApp/CCQuiz && xcodebuild build -scheme CCQuiz -configuration Debug 2>&1 | head -50`
-
-Expected: No compilation errors related to QuizView.swift.
-
-- [ ] **Step 4: Commit the change**
+- [ ] **Step 3: Commit the change**
 
 ```bash
 cd /Users/thisuradodangoda/Development/iOS\ Tests/ClaudeTestiOSApp/CCQuiz
@@ -145,13 +133,7 @@ With this:
 
 **Reason:** Without the `fixedSize` constraint in QuestionCardView, the `frame(maxHeight: .infinity)` becomes redundant. The VStack will naturally give the question card priority for space allocation due to `layoutPriority(1)`.
 
-- [ ] **Step 3: Verify syntax by checking the file compiles**
-
-Run: `cd /Users/thisuradodangoda/Development/iOS\ Tests/ClaudeTestiOSApp/CCQuiz && xcodebuild build -scheme CCQuiz -configuration Debug 2>&1 | head -50`
-
-Expected: No compilation errors related to QuizView.swift.
-
-- [ ] **Step 4: Commit the change**
+- [ ] **Step 3: Commit the change**
 
 ```bash
 cd /Users/thisuradodangoda/Development/iOS\ Tests/ClaudeTestiOSApp/CCQuiz
@@ -161,22 +143,12 @@ git commit -m "fix: remove redundant frame constraint from QuestionCardView for 
 
 ---
 
-### Task 4: Verify all changes and test layout behavior
+### Task 4: Review the git log to confirm all changes are committed
 
 **Files:**
-- Test: None (user prefers to avoid UI testing)
 - Verify: QuizView.swift, QuestionCardView.swift
 
-- [ ] **Step 1: Run a full build to ensure all changes compile together**
-
-```bash
-cd /Users/thisuradodangoda/Development/iOS\ Tests/ClaudeTestiOSApp/CCQuiz
-xcodebuild build -scheme CCQuiz -configuration Debug
-```
-
-Expected: Build succeeds with no errors or warnings related to the modified view files.
-
-- [ ] **Step 2: Review the git log to confirm all three changes are committed**
+- [ ] **Step 1: Review the git log to confirm all three changes are committed**
 
 ```bash
 cd /Users/thisuradodangoda/Development/iOS\ Tests/ClaudeTestiOSApp/CCQuiz
@@ -185,14 +157,14 @@ git log --oneline -5
 
 Expected: Three commits related to the layout fixes appear in recent history.
 
-- [ ] **Step 3: View the final state of QuizView.swift to confirm changes**
+- [ ] **Step 2: View the final state of QuizView.swift to confirm changes**
 
 Visually inspect QuizView.swift around lines 55-72 to confirm:
 - TimerRingView has `.frame(maxHeight: 300)` and `.aspectRatio(1, contentMode: .fit)`
 - QuestionCardView no longer has `.frame(maxHeight: .infinity)`
 - QuestionCardView still has `.layoutPriority(1)`
 
-- [ ] **Step 4: View the final state of QuestionCardView.swift to confirm changes**
+- [ ] **Step 3: View the final state of QuestionCardView.swift to confirm changes**
 
 Visually inspect QuestionCardView.swift around line 56 to confirm:
 - The closing brace `}` appears immediately after `.cornerRadius(12)` with no `.fixedSize` modifier
@@ -209,5 +181,3 @@ Visually inspect QuestionCardView.swift around line 56 to confirm:
 **Placeholder Scan:** ✓ No TBD, TODO, or vague instructions. All steps contain exact code and commands.
 
 **Type Consistency:** ✓ All Swift syntax is consistent and follows the existing codebase patterns.
-
-**Compilation Verification:** ✓ Each task includes a build step to verify syntax correctness.

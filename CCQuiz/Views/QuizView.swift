@@ -98,6 +98,7 @@ struct QuizView: View {
                             .foregroundColor(.black)
                             .cornerRadius(8)
                         }
+                        .frame(maxHeight: 50)
                     } else {
                         Text("Choose an answer")
                             .font(.caption)

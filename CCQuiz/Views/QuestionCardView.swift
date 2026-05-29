@@ -53,7 +53,6 @@ struct QuestionCardView: View {
         .padding(16)
         .background(AppTheme.surface)
         .cornerRadius(12)
-        .fixedSize(horizontal: false, vertical: true)
     }
 }
 

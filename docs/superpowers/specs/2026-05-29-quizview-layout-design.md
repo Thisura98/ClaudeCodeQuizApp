@@ -102,18 +102,6 @@ The QuestionCardView component itself (`Views/QuestionCardView.swift`) requires 
 - If question card content cannot fit even with timer ring fully compressed, the layout may require scrolling (handled by system behavior)
 - All elements remain accessible
 
-## Testing Strategy
-
-Since the user prefers to avoid UI testing, this design was validated through:
-- Code structure analysis
-- SwiftUI layout constraint reasoning
-- Comparison with existing working layouts in the codebase
-
-The implementation should be tested by:
-- Visual inspection with multi-line questions/answers in the running app
-- Verification on different device sizes (iPhone SE, iPhone 15 Pro, etc.)
-- Testing both short and long question/answer combinations
-
 ## Dependencies
 
 - No new dependencies required

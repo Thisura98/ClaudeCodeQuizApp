@@ -30,7 +30,7 @@ ZStack (full screen)
     │   └── Question Counter + Score (HStack)
     ├── Flexible Top Section (HStack)
     │   ├── Streak Indicator (flexible width)
-    │   └── Timer Ring (fixed 80pt × 80pt)
+    │   └── Timer Ring (dynamic height: 80-200pt, shrinks when needed)
     ├── Question Card (expands to fill remaining space)
     ├── Spacer (minimal, flexible)
     └── Action Button (fixed height)
@@ -39,10 +39,10 @@ ZStack (full screen)
 ### Key Component Changes
 
 #### Timer Ring (TimerRingView)
-- **Current:** `frame(minHeight: 100, maxHeight: 300)` — flexible sizing
-- **New:** `frame(width: 80, height: 80)` — fixed size
-- **Rationale:** Timer ring is a secondary UI element; fixing its size frees up vertical space for the question card
-- **Readability:** 80pt maintains readability of timer text (48pt bold font for seconds, "seconds" label)
+- **Current:** `frame(minHeight: 100, maxHeight: 300)` — flexible sizing, but doesn't adapt when needed
+- **New:** `frame(minHeight: 80, maxHeight: 200)` — dynamic sizing with responsive constraints
+- **Rationale:** Timer ring scales down dynamically when questions need more space, but remains full-size when questions are short. This keeps the timer prominent when possible while ensuring question content always fits
+- **Readability:** Minimum 80pt maintains readability of timer text (at 80pt: 48pt bold "seconds" number, "seconds" label); maximum 200pt allows timer to be prominent when space permits
 
 #### Question Card (QuestionCardView)
 - **Current:** `.fixedSize(horizontal: false, vertical: true)` — only takes space needed
@@ -59,18 +59,19 @@ ZStack (full screen)
 ### Space Allocation Algorithm
 
 1. **Fixed Elements:** Header (≈60pt) + Button (50pt) + padding/spacing (≈40pt) = ≈150pt reserved
-2. **Header Section:** Timer ring (80pt) + streak area (flexible width, minimal height)
+2. **Header Section:** Timer ring (dynamic 80-200pt) + streak area (flexible width, minimal height)
 3. **Question Card:** Gets `maxHeight: .infinity` to expand into remaining space
-4. **Overflow Handling:** No scrolling; all content must fit within screen bounds by design
+4. **Dynamic Scaling:** When question card needs more vertical space, the timer ring shrinks from 200pt down to its minimum of 80pt
+5. **Overflow Handling:** No scrolling; all content must fit within screen bounds by design
 
 ### Minimum Sizes & Constraints
 
 | Element | Min Size | Max Size | Behavior |
 |---------|----------|----------|----------|
-| Timer Ring | 80pt × 80pt | 80pt × 80pt | Fixed, non-negotiable |
-| Timer Text | 14pt | 48pt | Scales with device, minimum 14pt for readability |
+| Timer Ring | 80pt (height) | 200pt (height) | Dynamic scaling; shrinks when question needs space, expands when space available |
+| Timer Text | 14pt (at 80pt ring) | 48pt (at 200pt ring) | Scales proportionally with ring size |
 | Question Counter | 12pt (caption) | 14pt | Maintains caption size, always visible |
-| Question Card | Fits content | `.infinity` | Expands to fill available space |
+| Question Card | Fits content | `.infinity` | Expands to fill available space, driving timer ring to shrink if needed |
 | Button | 50pt | 50pt | Fixed height, always visible |
 
 ### Device Considerations
@@ -94,8 +95,9 @@ ZStack (full screen)
 
 | Aspect | Trade-off | Rationale |
 |--------|-----------|-----------|
-| Timer Ring Size | Fixed 80pt instead of flexible | Questions are the main focus; timer is secondary info |
-| Header Density | Compact but readable | Maximizes space for question content |
+| Timer Ring Size | Dynamic (80-200pt) instead of max 300pt | Balances showing timer prominently when space allows, while ensuring questions always fit |
+| Layout Complexity | Requires proper VStack priority management | Ensures question card grows first, timer ring shrinks only when necessary |
+| Header Density | Compact but readable | Maximizes space for question content without sacrificing readability |
 | No Scrolling | Requires careful frame management | Keeps quiz focused and prevents distraction |
 
 ## Success Criteria

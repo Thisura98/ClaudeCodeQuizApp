@@ -11,14 +11,12 @@ struct QuizView: View {
 
             if !showResults {
                 VStack(spacing: 16) {
+                    // Header: Question counter and score
                     HStack {
                         VStack(alignment: .leading) {
                             Text("Question \(viewModel.session.currentIndex + 1)/20")
                                 .font(.caption)
                                 .foregroundColor(AppTheme.textSecondary)
-                            
-//                            ProgressView(value: viewModel.session.progress)
-//                                .tint(AppTheme.accent)
                         }
 
                         VStack(alignment: .trailing) {
@@ -34,6 +32,7 @@ struct QuizView: View {
                     .background(AppTheme.surface)
                     .cornerRadius(8)
 
+                    // Timer and Streak section
                     HStack(spacing: 16) {
                         if viewModel.session.streak > 0 {
                             VStack(spacing: 4) {
@@ -57,9 +56,9 @@ struct QuizView: View {
                             totalTime: viewModel.session.timePerQuestion
                         )
                         .frame(minHeight: 80, maxHeight: 200)
-//                        .frame(minWidth: 100, maxWidth: 300)
                     }
 
+                    // Question Card - takes remaining space
                     QuestionCardView(
                         question: viewModel.session.currentQuestion,
                         isAnswered: viewModel.isAnswered,
@@ -68,11 +67,9 @@ struct QuizView: View {
                             viewModel.submitAnswer(index)
                         }
                     )
-                    .layoutPriority(1)
                     .frame(maxHeight: .infinity)
 
-                    Spacer()
-
+                    // Next/Results button section
                     if viewModel.isAnswered {
                         Button(action: {
                             if viewModel.session.isComplete {
@@ -106,9 +103,6 @@ struct QuizView: View {
                             .font(.caption)
                             .foregroundColor(AppTheme.textSecondary)
                     }
-
-                    Spacer()
-                        .frame(height: 8)
                 }
                 .padding(16)
             } else {
